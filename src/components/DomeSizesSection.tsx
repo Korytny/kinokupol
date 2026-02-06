@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Users, Building, ArrowRight } from "lucide-react";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const domeSizes = [
   {
@@ -21,7 +22,13 @@ const domeSizes = [
     assembly_time: "4 часа",
     disassembly_time: "2 часа",
     power_supply: "220В, 4кВт",
-    image: "/img/s_dome.png"
+    images: [
+      "/img/s_dome_gallery_1.jpg",
+      "/img/s_dome_gallery_2.jpg",
+      "/img/s_dome_gallery_3.jpg",
+      "/img/s_dome_gallery_4.jpg",
+      "/img/s_dome_gallery_5.jpg"
+    ]
   },
   {
     id: "m",
@@ -38,7 +45,7 @@ const domeSizes = [
     assembly_time: "6-8 часов",
     disassembly_time: "3 часа",
     power_supply: "380В, 7кВт",
-    image: "/img/m_dome.png"
+    images: ["/img/m_dome.png"]
   },
   {
     id: "l",
@@ -55,7 +62,7 @@ const domeSizes = [
     assembly_time: "16-24 часа",
     disassembly_time: "8 часов",
     power_supply: "380В, 12кВт",
-    image: "/img/l_dome.png"
+    images: ["/img/l_dome.png"]
   },
   {
     id: "xl",
@@ -72,7 +79,7 @@ const domeSizes = [
     assembly_time: "32-48 часов",
     disassembly_time: "16 часов",
     power_supply: "380В, 20кВт",
-    image: "/img/xl_dome.png"
+    images: ["/img/xl_dome.png"]
   }
 ];
 
@@ -92,63 +99,78 @@ const DomeSizesSection = () => {
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {domeSizes.map((dome) => (
-            <Link to={`/dome/${dome.id}`} key={dome.id}>
-              <Card 
-                className="h-full bg-slate-900/50 border border-white/20 text-white rounded-2xl overflow-hidden hover:border-teal-300/50 transition-all duration-300 transform hover:-translate-y-2 shadow-lg hover:shadow-xl"
-              >
-                <div className="relative pt-6">
-                  <AspectRatio ratio={16/9}>
-                    <img 
-                      src={dome.image} 
-                      alt={dome.name}
-                      className="object-cover w-full h-full"
-                    />
-                  </AspectRatio>
-                  <div className="absolute top-2 right-2 bg-gradient-to-r from-teal-400 to-purple-500 text-white px-3 py-1 rounded-full text-sm">
-                    {dome.id.toUpperCase()}
+            <Card 
+              key={dome.id}
+              className="h-full bg-slate-900/50 border border-white/20 text-white rounded-2xl overflow-hidden flex flex-col hover:border-teal-300/50 transition-all duration-300 transform hover:-translate-y-2 shadow-lg hover:shadow-xl"
+            >
+              <div className="relative">
+                <Carousel className="w-full" opts={{ loop: true }}>
+                  <CarouselContent>
+                    {dome.images.map((image, index) => (
+                      <CarouselItem key={index}>
+                        <AspectRatio ratio={16/9}>
+                          <img 
+                            src={image} 
+                            alt={`${dome.name} - фото ${index + 1}`}
+                            className="object-cover w-full h-full"
+                          />
+                        </AspectRatio>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  {dome.images.length > 1 && (
+                    <>
+                      <CarouselPrevious className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 text-white border-none hover:bg-black/75" />
+                      <CarouselNext className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 text-white border-none hover:bg-black/75" />
+                    </>
+                  )}
+                </Carousel>
+                <div className="absolute top-2 right-2 bg-gradient-to-r from-teal-400 to-purple-500 text-white px-3 py-1 rounded-full text-sm z-10">
+                  {dome.id.toUpperCase()}
+                </div>
+              </div>
+              <CardHeader className="pt-6">
+                <CardTitle className="text-white text-center">{dome.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 p-6 flex-grow">
+                <div className="bg-white/5 p-3 rounded-lg">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Users className="h-4 w-4 text-teal-300" />
+                    <span className="text-sm text-purple-100">Вместимость (стоя): {dome.capacity_standing}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4 text-teal-300" />
+                    <span className="text-sm text-purple-100">Вместимость (сидя): {dome.capacity_seated}</span>
                   </div>
                 </div>
-                <CardHeader className="pt-6">
-                  <CardTitle className="text-white text-center">{dome.name}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 p-6">
-                  <div className="bg-white/5 p-3 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Users className="h-4 w-4 text-teal-300" />
-                      <span className="text-sm text-purple-100">Вместимость (стоя): {dome.capacity_standing}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4 text-teal-300" />
-                      <span className="text-sm text-purple-100">Вместимость (сидя): {dome.capacity_seated}</span>
-                    </div>
+                <div className="bg-white/5 p-3 rounded-lg">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Building className="h-4 w-4 text-teal-300" />
+                    <span className="text-sm text-purple-100">Диаметр: {dome.diameter}, Высота: {dome.height}</span>
                   </div>
-                  <div className="bg-white/5 p-3 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Building className="h-4 w-4 text-teal-300" />
-                      <span className="text-sm text-purple-100">Диаметр: {dome.diameter}, Высота: {dome.height}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-purple-100 ml-6">Площадь: {dome.area}</span>
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-purple-100 ml-6">Площадь: {dome.area}</span>
                   </div>
-                  <div className="bg-white/5 p-3 rounded-lg">
-                    <p className="text-sm text-purple-100">Проекторы: {dome.projectors}</p>
-                    <p className="text-sm text-purple-100">Звук: {dome.sound}</p>
-                    <p className="text-sm text-purple-100">Кондиционирование: {dome.air_conditioning}</p>
-                  </div>
-                   <div className="bg-white/5 p-3 rounded-lg">
-                    <p className="text-sm text-purple-100">Монтаж: {dome.assembly_time}</p>
-                    <p className="text-sm text-purple-100">Демонтаж: {dome.disassembly_time}</p>
-                    <p className="text-sm text-purple-100">Электропитание: {dome.power_supply}</p>
-                  </div>
-                </CardContent>
-                <CardFooter>
+                </div>
+                <div className="bg-white/5 p-3 rounded-lg">
+                  <p className="text-sm text-purple-100">Проекторы: {dome.projectors}</p>
+                  <p className="text-sm text-purple-100">Звук: {dome.sound}</p>
+                  <p className="text-sm text-purple-100">Кондиционирование: {dome.air_conditioning}</p>
+                </div>
+                 <div className="bg-white/5 p-3 rounded-lg">
+                  <p className="text-sm text-purple-100">Монтаж: {dome.assembly_time}</p>
+                  <p className="text-sm text-purple-100">Демонтаж: {dome.disassembly_time}</p>
+                  <p className="text-sm text-purple-100">Электропитание: {dome.power_supply}</p>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Link to={`/dome/${dome.id}`} className="w-full">
                   <Button className="w-full bg-gradient-to-r from-teal-400 to-purple-500 hover:from-teal-500 hover:to-purple-600 text-white">
                     Подробнее <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
-                </CardFooter>
-              </Card>
-            </Link>
+                </Link>
+              </CardFooter>
+            </Card>
           ))}
         </div>
       </div>
