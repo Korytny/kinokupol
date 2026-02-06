@@ -45,7 +45,7 @@ const domeSizes = [
     assembly_time: "6-8 часов",
     disassembly_time: "3 часа",
     power_supply: "380В, 7кВт",
-    images: ["/img/m_dome.png"]
+    images: ["/img/m_dome_gallery_1.jpg", "/img/m_dome_gallery_2.jpg"]
   },
   {
     id: "l",
@@ -62,7 +62,21 @@ const domeSizes = [
     assembly_time: "16-24 часа",
     disassembly_time: "8 часов",
     power_supply: "380В, 12кВт",
-    images: ["/img/l_dome.png"]
+    images: [
+      "/img/l_dome_gallery_1.jpg",
+      "/img/l_dome_gallery_2.jpg",
+      "/img/l_dome_gallery_3.jpg",
+      "/img/l_dome_gallery_4.jpg",
+      "/img/l_dome_gallery_5.jpg",
+      "/img/l_dome_gallery_6.jpg",
+      "/img/l_dome_gallery_7.jpg",
+      "/img/l_dome_gallery_8.jpg",
+      "/img/l_dome_gallery_9.jpg",
+      "/img/l_dome_gallery_10.jpg",
+      "/img/l_dome_gallery_11.jpg",
+      "/img/l_dome_gallery_12.jpg",
+      "/img/l_dome_gallery_13.jpg"
+    ]
   },
   {
     id: "xl",
@@ -79,7 +93,18 @@ const domeSizes = [
     assembly_time: "32-48 часов",
     disassembly_time: "16 часов",
     power_supply: "380В, 20кВт",
-    images: ["/img/xl_dome.png"]
+    images: [
+      "/img/xl_dome_gallery_1.jpg",
+      "/img/xl_dome_gallery_2.jpg",
+      "/img/xl_dome_gallery_3.jpg",
+      "/img/xl_dome_gallery_4.jpg",
+      "/img/xl_dome_gallery_5.jpg",
+      "/img/xl_dome_gallery_6.jpg",
+      "/img/xl_dome_gallery_7.jpg",
+      "/img/xl_dome_gallery_8.jpg",
+      "/img/xl_dome_gallery_9.jpg",
+      "/img/xl_dome_gallery_10.jpg"
+    ]
   }
 ];
 
