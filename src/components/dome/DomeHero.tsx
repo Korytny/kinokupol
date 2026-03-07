@@ -8,30 +8,30 @@ const domeSizesData = {
   s: {
     name: "Купол S",
     description: "Компактное решение для небольших мероприятий",
-    diameter: "6м",
+    diameter: "3-6м",
     height: "3м",
-    capacity: "До 30 человек"
+    capacity: "10-25 человек (стоя), 4-16 (сидя)"
   },
   m: {
     name: "Купол M",
     description: "Оптимальный выбор для средних групп",
-    diameter: "10м",
-    height: "5м",
-    capacity: "До 80 человек"
+    diameter: "7-12м",
+    height: "4.2-6.5м",
+    capacity: "40-140 человек (стоя), 20-60 (сидя)"
   },
   l: {
     name: "Купол L",
     description: "Идеальное решение для масштабных мероприятий",
-    diameter: "15м",
-    height: "7.5м",
-    capacity: "До 200 человек"
+    diameter: "14-16м",
+    height: "7.3-8.7м",
+    capacity: "160-260 человек (стоя), 80-133 (сидя)"
   },
   xl: {
     name: "Купол XL",
     description: "Максимальное пространство для крупных событий",
-    diameter: "20м",
-    height: "10м",
-    capacity: "До 350 человек"
+    diameter: "21-35м",
+    height: "11.5-18.5м",
+    capacity: "410-1500 человек (стоя), 213-700 (сидя)"
   }
 };
 

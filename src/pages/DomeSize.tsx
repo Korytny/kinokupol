@@ -16,13 +16,13 @@ const DomeSize = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [size]);
-  
+
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-r from-kinokupol-brand-dark-purple to-kinokupol-brand-very-dark-purple text-white">
       <Navbar />
       <main className="flex-grow">
         <DomeHero />
-        <DomeSpecs />
+        <DomeSpecs size={size} />
         <DomeShowcase />
         <DomeUseCases />
         <DomeTestimonials />
