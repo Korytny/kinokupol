@@ -1,11 +1,18 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Calendar, BookOpen, Film, Landmark, Briefcase, ArrowRight } from "lucide-react";
 
 const DomeUseCases = () => {
+  const navigate = useNavigate();
+
+  const handleCategoryClick = (categoryId: string) => {
+    window.scrollTo(0, 0);
+    navigate(`/category/${categoryId}?size=L`);
+  };
+
   const categories = [
     {
       id: "events",
@@ -52,8 +59,8 @@ const DomeUseCases = () => {
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map((category) => (
-            <Link to={`/category/${category.id}?size=L`} key={category.id}>
-              <Card 
+            <div key={category.id} onClick={() => handleCategoryClick(category.id)} className="cursor-pointer">
+              <Card
                 className="h-full hover-scale overflow-hidden border border-white/20 hover:border-teal-400/50 transition-colors"
                 style={{
                   backgroundColor: 'rgb(40,20,40)',
@@ -62,8 +69,8 @@ const DomeUseCases = () => {
               >
                 <div className="relative">
                   <AspectRatio ratio={16/9}>
-                    <img 
-                      src={category.image} 
+                    <img
+                      src={category.image}
                       alt={category.title}
                       className="object-cover w-full h-full"
                     />
@@ -82,7 +89,7 @@ const DomeUseCases = () => {
                   </Button>
                 </CardFooter>
               </Card>
-            </Link>
+            </div>
           ))}
         </div>
       </div>

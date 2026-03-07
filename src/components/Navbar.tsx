@@ -1,16 +1,36 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, Phone, X, Menu } from "lucide-react";
 
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    // If not on home page, navigate to home first then scroll
+    if (location.pathname !== '/') {
+      navigate('/');
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     }
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleNavigate = (path: string) => {
+    window.scrollTo(0, 0);
+    navigate(path);
     setIsMobileMenuOpen(false);
   };
 
@@ -109,49 +129,85 @@ const Navbar: React.FC = () => {
               >
                 Главная
               </button>
-              
-              <button
-                onClick={() => scrollToSection('features')}
-                className="block w-full text-left text-white hover:text-teal-300 py-2 transition-colors"
-              >
-                Преимущества
-              </button>
-              
+
+              {/* Dome sizes submenu */}
+              <div className="space-y-2">
+                <p className="text-teal-300 font-semibold text-sm uppercase tracking-wide">Размеры куполов</p>
+                <button
+                  onClick={() => handleNavigate('/dome/s')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Купол S
+                </button>
+                <button
+                  onClick={() => handleNavigate('/dome/m')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Купол M
+                </button>
+                <button
+                  onClick={() => handleNavigate('/dome/l')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Купол L
+                </button>
+                <button
+                  onClick={() => handleNavigate('/dome/xl')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Купол XL
+                </button>
+              </div>
+
+              {/* Categories submenu */}
+              <div className="space-y-2">
+                <p className="text-teal-300 font-semibold text-sm uppercase tracking-wide">Категории</p>
+                <button
+                  onClick={() => handleNavigate('/category/events')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Мероприятия
+                </button>
+                <button
+                  onClick={() => handleNavigate('/category/science')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Наука
+                </button>
+                <button
+                  onClick={() => handleNavigate('/category/entertainment')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Развлечения
+                </button>
+                <button
+                  onClick={() => handleNavigate('/category/culture')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Культура
+                </button>
+                <button
+                  onClick={() => handleNavigate('/category/business')}
+                  className="block w-full text-left text-white hover:text-teal-300 py-2 pl-4 transition-colors"
+                >
+                  Бизнес
+                </button>
+              </div>
+
               <button
                 onClick={() => scrollToSection('video')}
                 className="block w-full text-left text-white hover:text-teal-300 py-2 transition-colors"
               >
                 Видео
               </button>
-              
+
               <button
-                onClick={() => scrollToSection('testimonials')}
+                onClick={() => scrollToSection('features')}
                 className="block w-full text-left text-white hover:text-teal-300 py-2 transition-colors"
               >
-                Отзывы
+                О нас
               </button>
-              
-              <button
-                onClick={() => scrollToSection('dome-sizes')}
-                className="block w-full text-left text-white hover:text-teal-300 py-2 transition-colors"
-              >
-                Размеры куполов
-              </button>
-              
-              <button
-                onClick={() => scrollToSection('how-it-works')}
-                className="block w-full text-left text-white hover:text-teal-300 py-2 transition-colors"
-              >
-                Как это работает
-              </button>
-              
-              <button
-                onClick={() => scrollToSection('categories')}
-                className="block w-full text-left text-white hover:text-teal-300 py-2 transition-colors"
-              >
-                Категории
-              </button>
-              
+
               <button
                 onClick={() => scrollToSection('contact')}
                 className="block w-full text-left text-white hover:text-teal-300 py-2 transition-colors"
@@ -159,10 +215,10 @@ const Navbar: React.FC = () => {
                 Контакты
               </button>
             </div>
-            
+
             <div className="mt-6 pt-4 border-t border-white/20">
-              <a 
-                href="tel:+79771081199" 
+              <a
+                href="tel:+79771081199"
                 className="flex items-center text-teal-300 font-medium"
               >
                 <Phone className="h-5 w-5 mr-2" />
